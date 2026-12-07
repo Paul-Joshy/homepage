@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retail Fill-in-the-Blank Quiz</title>
+</head>
+  <style>
+  :root {
+    --pink: #ff69b4;
+    --light-pink: #ffe5ec;
+    --pale-pink: #fff0f5;
+    --peach: #ffd1dc;
+    --yellow: #fff8dc;
+    --text: #4a4a4a;
+    --correct: #d4edda;
+    --wrong: #ffeef2;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--pale-pink);
+    color: var(--text);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 1rem;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--pink);
+  }
+
+  .progress-container {
+    /* position: sticky; */
+    top: 0;
+    z-index: 100;
+    background: var(--pale-pink);
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--pale-pink);
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--light-pink);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff69b4, #ffb6c1);
+    transition: width 0.5s ease;
+    border-radius: 6px;
+  }
+
+  .question {
+    background: var(--light-pink);
+    border-left: 5px solid var(--pink);
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 2px 4px rgba(255, 105, 180, 0.1);
+    transition: transform 0.2s ease;
+  }
+
+  .question:hover {
+    transform: scale(1.01);
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ffb6c1;
+    border-radius: 10px;
+    background: #fff;
+    color: #444;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--pink);
+    outline: none;
+  }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 2rem auto;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.1rem;
+    background: linear-gradient(to right, #ff69b4, #ff85c1);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+  }
+
+  .submit-btn:hover {
+    background: linear-gradient(to right, #ff4fa3, #ff69b4);
+  }
+
+  .result-box {
+    background: var(--yellow);
+    border-left: 8px solid #ffd700;
+    padding: 1.5rem;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    border-radius: 14px;
+  }
+
+  .corrections {
+    margin-top: 1.5rem;
+    background: #fffdf5;
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .wrong-answer {
+    background: var(--wrong);
+    border: 2px dashed #ffb6c1;
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .wrong-answer strong {
+    color: var(--pink);
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      padding: 0.8rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    input[type="text"] {
+      font-size: 0.95rem;
+    }
+
+    .submit-btn {
+      font-size: 1rem;
+      padding: 0.8rem;
+    }
+
+    .result-box {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+  <body>
+    <div class="progress-container">
+      <div class="sticky-bar">
+        <strong>Your Retail Charm Progress</strong>
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Retail Fill-in-the-Blank Quiz</h1>
+      <form id="quizForm">
+        <div id="questions"></div>
+        <button type="submit" id="submitBtn">Submit Quiz</button>
+      </form>
+      <div id="result"></div>
+    </div>
+
+    <script>
+    const questions = [
+      ["________ is the process of selling goods directly to end-users.", "retailing"],
+      ["________ helps avoid stockouts and overstocking.", "inventory"],
+      ["________ stores sell luxury goods in exclusive outlets.", "premium"],
+      ["________ is characterized by direct interaction with final consumers.", "retailing"],
+      ["A franchisee pays the franchisor royalties and ________.", "fees"],
+      ["________ refers to final delivery to customers.", "last mile"],
+      ["Urbanization is a key driver of ________ retail growth in India.", "modern"],
+      ["________ programs reward repeat customers.", "loyalty"],
+      ["The Retail Life Cycle theory compares retail format evolution to ________ stages.", "biological"],
+      ["________ shopping became popular during COVID-19.", "contactless"],
+      ["A cooperative store is owned by its ________.", "customers"],
+      ["A key advantage of franchising is established brand ________.", "recognition"],
+      ["________ malls combine shopping with entertainment zones.", "lifestyle"],
+      ["________ are India's traditional neighborhood stores.", "kirana"],
+      ["________ refers to a store’s layout, signage, and display.", "merchandising"],
+      ["Modern retail is known for offering ________ experiences.", "personalized"],
+      ["Reliance Fresh is an example of a ________.", "supermarket"],
+      ["A ________ combines a department store with a supermarket.", "hypermarket"],
+      ["Franchising uses another firm’s successful business ________.", "model"],
+      ["The environmental theory says formats adapt to ________ changes.", "environmental"],
+      ["A ________ store is the main or most important outlet of a brand.", "flagship"],
+      ["Flipkart is India’s largest ________ retailer by market share.", "online"],
+      ["India allows ________ percent FDI in multi-brand retail.", "51"],
+      ["A pop-up store is an example of ________ retail.", "temporary"],
+      ["The Retail Life Cycle shows how formats change over ________.", "time"],
+      ["The growth phase is marked by rapid market ________.", "acceptance"],
+      ["Bulk manufacturing is usually not offered by ________.", "retailers"],
+      ["In business format franchising, a full system is provided by the ________.", "franchisor"],
+      ["________ retailing involves selling through websites or apps.", "e-commerce"],
+      ["Franchisees must pay regular ________ to franchisors.", "royalties"]
+    ];
+
+
+    const form = document.getElementById("quizForm");
+    const questionsDiv = document.getElementById("questions");
+    const progressBar = document.getElementById("progressBar");
+
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML = `
+<label for="q${i}">${i+1}. ${q[0]}</label>
+<input type="text" id="q${i}" name="q${i}" required>
+`;
+      questionsDiv.appendChild(div);
+    });
+
+    form.addEventListener("input", () => {
+      const total = questions.length;
+      const filled = Array.from(form.elements).filter(e => e.tagName === "INPUT" && e.value.trim()).length;
+      progressBar.style.width = `${(filled/total)*100}%`;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      let corrections = "";
+      questions.forEach((q, i) => {
+        const input = document.getElementById("q"+i);
+        const ans = q[1].toLowerCase();
+        const userAns = input.value.trim().toLowerCase();
+        if (userAns === ans) {
+          score++;
+        } else {
+          corrections += `<p><strong>Q${i+1}</strong> — Your answer: "${userAns}" → Correct answer: <strong>${ans}</strong></p>`;
+        }
+      });
+      let message = "";
+      if (score === 30) message = "Pakka genius ra nuvvu 😘💯";
+        else if (score >= 25) message = "Oof superstar! Retail queen alert 💋";
+          else if (score >= 18) message = "Smart ga chesav love 🥰 next time perfect chestav";
+            else if (score >= 10) message = "Chinna help tho you'll slay this 💖";
+              else message = "Ayyyo but you're still my cutie 🫣 try again?";
+
+      document.getElementById("result").innerHTML = `
+<h2>You scored ${score}/30</h2>
+<p>${message}</p>
+${corrections ? `<div class="corrections"><h3>Corrections:</h3>${corrections}</div>` : ""}
+`;
+      progressBar.style.width = `100%`;
+    });
+    </script>
+  </body>
+</html>
+

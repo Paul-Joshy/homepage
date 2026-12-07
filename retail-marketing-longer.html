@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retail Management Quick Cram Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      margin: 0;
+      padding: 0 1em;
+      color: #333;
+    }
+    header {
+      background: #ff69b4;
+      color: white;
+      padding: 1.2em;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.8em;
+    }
+    h2 {
+      color: #c71585;
+      font-size: 1.4em;
+      margin-top: 1.5em;
+    }
+    .card {
+      background: #fff;
+      padding: 1em;
+      margin: 1em 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    ul {
+      padding-left: 1.2em;
+    }
+    .mnemonic {
+      background: #ffe0f0;
+      border-left: 4px solid #ff69b4;
+      padding: 0.5em;
+      margin: 0.8em 0;
+      font-style: italic;
+    }
+    .quiz {
+      margin-top: 2em;
+      padding: 1em;
+      background: #fff5fa;
+      border: 1px dashed #d63384;
+      border-radius: 8px;
+    }
+    .quiz input {
+      width: 100%;
+      padding: 0.5em;
+      margin-top: 0.3em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 0.6em 1em;
+      margin-top: 1em;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 1em;
+      font-weight: bold;
+      color: #008000;
+    }
+    @media (max-width: 600px) {
+      h1, h2 {
+        font-size: 1.2em;
+      }
+      .card {
+        padding: 0.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💄 Retail Management: Last-Minute Glam-Up Guide 💅</h1>
+    <p>Swipe & cram before the exam!</p>
+  </header>
+
+  <div class="card">
+    <h2>1. Functions of Retailing</h2>
+    <ul>
+      <li>Breaking Bulk</li>
+      <li>Storing Goods</li>
+      <li>Risk Bearing</li>
+      <li>Customer Service</li>
+    </ul>
+    <div class="mnemonic">📌 Mnemonic: <strong>"BSRC" = Be Super Ready, Customer!</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Franchising vs Distribution</h2>
+    <ul>
+      <li>Franchise = Full business model, pays royalty</li>
+      <li>Distributor = Product only, no brand control</li>
+    </ul>
+    <div class="mnemonic">💡 Think: <strong>"Franchise Follows Format, Distributor Delivers"</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Role of FDI in Indian Retail</h2>
+    <ul>
+      <li>Capital infusion</li>
+      <li>Technology & supply chain improvement</li>
+      <li>Boosts organized retail</li>
+    </ul>
+    <div class="mnemonic">💰 FDI = <strong>"Funds, Delivery, Innovation"</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Define Retailing</h2>
+    <p>Retailing is the sale of goods/services to final consumers for personal use.</p>
+    <div class="mnemonic">🛍️ R = <strong>"Reach End Users"</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>5. What is Franchising?</h2>
+    <p>A method where a business model is replicated via brand licensing (e.g., McDonald's).</p>
+  </div>
+
+  <div class="card">
+    <h2>6. Emergence of Malls</h2>
+    <ul>
+      <li>Urbanisation + consumerism</li>
+      <li>All-in-one shopping + leisure hubs</li>
+    </ul>
+    <div class="mnemonic">🏬 MALL = <strong>"Modern All-in-one Leisure & Lifestyle"</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>7. Modern Retail Formats</h2>
+    <ul>
+      <li>Supermarkets, Hypermarkets</li>
+      <li>Malls, E-commerce, Kiosks</li>
+    </ul>
+    <div class="mnemonic">🛒 SHaKE = <strong>"Super, Hyper, eCom, Kiosks, Everything"</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>8. Characteristics of Retailers</h2>
+    <ul>
+      <li>Direct to consumer</li>
+      <li>Small lot sizing</li>
+      <li>Personalised services</li>
+    </ul>
+  </div>
+
+  <div class="quiz">
+    <h2>🎯 Pop Quiz!</h2>
+    <label>Q1. What does "S" in BSRC stand for?</label>
+    <input type="text" id="q1">
+    <label>Q2. What are the 3 pillars of FDI?</label>
+    <input type="text" id="q2">
+    <button onclick="checkAnswers()">Submit</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const a1 = document.getElementById("q1").value.trim().toLowerCase();
+      const a2 = document.getElementById("q2").value.trim().toLowerCase();
+      let score = 0;
+
+      if (a1 === "storing goods" || a1 === "storing") score++;
+      if (a2.includes("funds") && a2.includes("delivery") && a2.includes("innovation")) score++;
+
+      const result = document.getElementById("result");
+      if (score === 2) {
+        result.innerText = "💖 Slayed it! You're retail royalty! 👑";
+      } else if (score === 1) {
+        result.innerText = "✨ Close! Go glam it up one more time.";
+      } else {
+        result.innerText = "📚 Back to the beauty basics! Try again.";
+      }
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retailing Quiz</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #fdfbff;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #5a189a;
+    }
+
+    .question {
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      margin: 0.5rem 0;
+      cursor: pointer;
+    }
+
+    .progress-bar-container {
+      background-color: #e0c3fc;
+      border-radius: 50px;
+      overflow: hidden;
+      height: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      margin: 0 0 2rem 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .progress-bar {
+      background-color: #9d4edd;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+
+    button {
+      display: block;
+      margin: 2rem auto 0;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      background-color: #7209b7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .result-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .compliment {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      color: #6a0dad;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      margin: 1rem auto;
+      border-radius: 50%;
+      background-color: #e0aaff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="quizContainer">
+  <h1>Retailing Quiz</h1>
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <form id="quizForm"></form>
+  <button onclick="gradeQuiz()">Submit</button>
+</div>
+
+<div class="container result-screen" id="resultScreen">
+  <h2>Quiz Results 💜</h2>
+  <div class="score-circle" id="scoreCircle">0</div>
+  <div class="compliment" id="complimentText"></div>
+  <button onclick="restartQuiz()">Try Again?</button>
+</div>
+
+<script>
+const questions = [
+  ["Retailing is defined as", ["Services directly to end consumers", "Manufacturing of goods", "Wholesaling to vendors", "Stock management"], 0],
+  ["The process of selling goods directly to end-users is called", ["Retailing", "Franchising", "Wholesaling", "Distribution"], 0],
+  ["Inventory management prevents", ["Price fluctuation", "Staff turnover", "Stockouts and overstocking", "Marketing failures"], 2],
+  ["The premium segment sells", ["Used goods in bazaars", "Luxury products in exclusive outlets", "Groceries in bulk", "Discounted products"], 1],
+  ["What BEST distinguishes retailing from wholesale?", ["Use of warehouses", "Direct interaction with final consumers", "Bulk sales", "Business-to-business sales"], 1],
+  ["A franchisee pays the franchisor", ["Nothing", "Royalties + fees", "Daily wages", "Just rent"], 1],
+  ["The 'last mile' in retail refers to", ["Initial branding", "Customer complaint handling", "Final delivery to customers", "Pricing strategy"], 2],
+  ["A factor driving modern retail growth in India is", ["High import duties", "Increasing urbanization", "Low literacy", "Decreasing technology use"], 1],
+  ["Loyalty programs are designed to", ["Reward repeat customers", "Track vendors", "Punish fraud", "Reduce inventory"], 0],
+  ["The Retail Life Cycle theory compares retail format evolution to", ["Stock growth", "Biological stages", "Software updates", "Political ideologies"], 1],
+  ["Which trend emerged during COVID-19?", ["Malls", "Contactless shopping", "Street vending", "Luxury pop-ups"], 1],
+  ["A Cooperative store is owned by", ["Its customers", "A franchise", "Foreign investors", "Retail chains"], 0],
+  ["A key advantage of franchising is", ["Lack of support", "Established brand recognition", "No fees", "Untrained staff"], 1],
+  ["Lifestyle malls combine", ["Hospitals and clinics", "Shopping with entertainment zones", "Only food courts", "IT services"], 1],
+  ["Kirana are", ["Luxury stores", "Online platforms", "India's traditional neighborhood stores", "International retailers"], 2],
+  ["Merchandising refers to", ["Hiring staff", "Advertising", "A store's physical layout design", "Vendor coordination"], 2],
+  ["Which characteristic BEST describes modern retail?", ["Bulk selling", "Personalized experiences", "Limited hours", "Fixed pricing"], 1],
+  ["Reliance Fresh is an example of", ["Department store", "Online store", "Supermarket", "Mall"], 2],
+  ["A Hypermarket combines", ["Grocery and clothing", "Department store & grocery supermarket", "School & cafe", "Factory & outlet"], 1],
+  ["Franchising means", ["Creating new products", "Using another firm's successful business model", "Wholesaling", "Stock brokering"], 1],
+  ["Environmental theory suggests", ["Retailers ignore change", "Retail formats adapt to environmental changes", "Retailers centralize control", "Only IT matters"], 1],
+  ["Which is MOST suitable for luxury brands?", ["Co-op store", "Flagship store", "Mobile van", "Mini market"], 1],
+  ["Which is India’s largest online retailer by market share?", ["BigBasket", "Flipkart/Amazon", "Snapdeal", "Paytm Mall"], 1],
+  ["FDI policy allows 51% FDI in", ["Unorganized retail", "E-commerce", "Multi-brand retail", "Banking"], 2],
+  ["A 'pop-up store' is an example of", ["Permanent retail", "Online retail", "Temporary retail", "Wholesale"], 2],
+  ["Retail Life Cycle theory is about", ["Employee growth", "Tech use", "Retail outlet changes over time", "Factory production"], 2],
+  ["The Growth phase in Retail Life Cycle is marked by", ["Losses", "Decline", "Rapid market acceptance", "No change"], 2],
+  ["Which service is NOT typically offered by retailers?", ["Bulk Manufacturing", "Home delivery", "Billing", "Packaging"], 0],
+  ["In Business Format franchising, the franchisor provides", ["Cash", "Vendors", "A complete business system", "Nothing"], 2],
+  ["E-Commerce retailing means selling through", ["Kiosks", "Roadshows", "Websites or apps", "Newspapers"], 2]
+];
+
+const form = document.getElementById('quizForm');
+const progressBar = document.getElementById('progressBar');
+const resultScreen = document.getElementById('resultScreen');
+const quizContainer = document.getElementById('quizContainer');
+const complimentText = document.getElementById('complimentText');
+const scoreCircle = document.getElementById('scoreCircle');
+
+questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<p><strong>Q${i + 1}:</strong> ${q[0]}</p>`;
+  q[1].forEach((opt, j) => {
+    const id = `q${i}_opt${j}`;
+    div.innerHTML += `
+      <label><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"> ${opt}</label>
+    `;
+  });
+  div.dataset.correct = q[2];
+  form.appendChild(div);
+});
+
+function updateProgress() {
+  const total = questions.length;
+  let answered = 0;
+  for (let i = 0; i < total; i++) {
+    if (form[`q${i}`].value !== "") answered++;
+  }
+  const percent = (answered / total) * 100;
+  progressBar.style.width = `${percent}%`;
+}
+
+function gradeQuiz() {
+  let score = 0;
+  for (let i = 0; i < questions.length; i++) {
+    if (form[`q${i}`].value === questions[i][2].toString()) {
+      score++;
+    }
+  }
+
+  quizContainer.style.display = "none";
+  resultScreen.style.display = "block";
+  scoreCircle.textContent = score;
+
+  let compliment = "";
+  if (score === 30) {
+    compliment = "Perfect score?! Amma, are you trying to seduce me with your brains or what? 🥵🔥";
+  } else if (score >= 21) {
+    compliment = "Baagane chesavamma! You’re dangerously smart and adorable 😍";
+  } else if (score >= 11) {
+    compliment = "Nuvvu chesina effort chala bagundi! Just like your smile – almost there 😘";
+  } else {
+    compliment = "Aiyo cutie, were you just trying to look cute while clicking? 😚";
+  }
+
+  complimentText.textContent = compliment;
+}
+
+function restartQuiz() {
+  window.location.reload();
+}
+</script>
+
+</body>
+</html>
+
